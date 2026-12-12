@@ -1,0 +1,18 @@
+# UnlimitedBD Secure Transfer Engine
+
+> Download one explicitly selected HTTPS resource in bounded parallel byte ranges, verify TLS server identity and a trusted whole-file SHA-256 digest, then commit without overwriting a destination.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Core](core.py)
+- [CLI](tool.py)
+- [Tests](test_core.py)
+- [License](LICENSE)
+
+Inputs: Trusted HTTPS URL, expected file bytes and SHA-256 supplied through an independent trusted channel, worker count and new local output file; optional trusted CA bundle.
+
+Outputs: Verified downloaded byte count and SHA-256, or failure without replacing the output.
+
+Limits: Read-only HTTPS range-download client, maximum 64 MiB and four workers. TLS certificate validation remains enabled; no redirects, plaintext transport, custom encryption, upload server, authentication bypass, transparent SMB or WAN bonding. Requires range-capable HTTPS service and filesystem hard-link support for exclusive atomic commit. Trusted expected digest is mandatory.

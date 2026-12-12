@@ -1,0 +1,6 @@
+{
+  "url": "https://example.test/sample.bin",
+  "expected_bytes": 4096,
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "workers": 2
+}

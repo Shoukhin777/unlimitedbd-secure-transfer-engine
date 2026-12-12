@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-secure-transfer-engine",
+  "title": "UnlimitedBD Secure Transfer Engine",
+  "summary": "Download one explicitly selected HTTPS resource in bounded parallel byte ranges, verify TLS server identity and a trusted whole-file SHA-256 digest, then commit without overwriting a destination.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py example.json",
+    "inputs": "Trusted HTTPS URL, expected file bytes and SHA-256 supplied through an independent trusted channel, worker count and new local output file; optional trusted CA bundle.",
+    "outputs": "Verified downloaded byte count and SHA-256, or failure without replacing the output.",
+    "limitations": "Read-only HTTPS range-download client, maximum 64 MiB and four workers. TLS certificate validation remains enabled; no redirects, plaintext transport, custom encryption, upload server, authentication bypass, transparent SMB or WAN bonding. Requires range-capable HTTPS service and filesystem hard-link support for exclusive atomic commit. Trusted expected digest is mandatory."
+  },
+  "source_files": [
+    "core.py",
+    "tool.py",
+    "example.json",
+    "integration_tls.py"
+  ],
+  "test_files": [
+    "test_core.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "https",
+    "tls",
+    "file-transfer",
+    "parallel-download",
+    "integrity",
+    "python",
+    "open-source",
+    "unlimitedbd-labs",
+    "automation"
+  ],
+  "hashtags": [
+    "#Https",
+    "#Tls",
+    "#FileTransfer",
+    "#ParallelDownload",
+    "#Integrity",
+    "#Python",
+    "#OpenSource",
+    "#UnlimitedbdLabs",
+    "#Automation"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Download one explicitly selected HTTPS resource in bounded parallel byte ranges, verify TLS server identity and a trusted whole-file SHA-256 digest, then commit without overwriting a destination. Inputs: Trusted HTTPS URL, expected file bytes and SHA-256 supplied through an independent trusted channel, worker count and new local output file; optional trusted CA bundle. Outputs: Verified downloaded byte count and SHA-256, or failure without replacing the output. Limits: Read-only HTTPS range-download client, maximum 64 MiB and four workers. TLS certificate validation remains enabled; no redirects, plaintext transport, custom encryption, upload server, authentication bypass, transparent SMB or WAN bonding. Requires range-capable HTTPS service and filesystem hard-link support for exclusive atomic commit. Trusted expected digest is mandatory.",
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not execution authorization."
+}
